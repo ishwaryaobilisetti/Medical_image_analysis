@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  analysis:
+    build: .
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./output:/app/output
+    command: ["/bin/bash", "run_pipeline.sh"]
+    env_file:
+      - .env
+    environment:
+      - PYTHONPATH=/app
